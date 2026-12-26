@@ -1,30 +1,68 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pick 6 Pack | NFL &amp; College Football</title>
-<meta name="description" content="Join Pick 6 Pack for NFL and college football talk, game nights and more on Discord.">
+<meta name="description" content="Talk NFL and college football with the Pick 6 Pack community on Discord or make your weekly picks on Pick Six FB.">
+<meta property="og:image" content="https://www.picksixpack.com/players.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#161a1d;color:white;font:16px Arial,Helvetica,sans-serif}
-main{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 5% 100px;background:linear-gradient(180deg,#10141bee,#0b101992 58%,#0b10194d),url(field.png) 65% center/cover}
-header{position:absolute;top:0;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff36}
-img{width:142px;margin-left:-8px}
-nav{display:flex;gap:28px}
-a{font-weight:600;text-decoration:none;color:inherit}
-nav a:hover{text-decoration:underline}
-small{font-size:12px;font-weight:700;letter-spacing:.19em}
-h1{font-size:clamp(44px,6.6vw,104px);letter-spacing:-.06em;line-height:1;margin:24px auto;text-wrap:balance}
-p{max-width:485px;margin:0 auto 32px;font-size:clamp(17px,1.4vw,22px);line-height:1.5;text-wrap:balance;text-shadow:0 1px 6px black}
-.join{background:linear-gradient(135deg,#39009c,#6f00ff);border-radius:40px;display:inline-block;padding:19px 32px;font-size:18px}
-.join:hover{filter:brightness(1.25)}
-@media(max-width:660px){img{width:110px}nav{font-size:14px;gap:16px}main{padding:108px 5% 145px;background-position:74% bottom}h1{font-size:11vw}small{font-size:10px}}
+body{margin:0;color:#fff;background:#101014;font:16px Arial,Helvetica,sans-serif}
+.wrap{width:min(90%,1160px);margin:auto}
+header,footer,nav,.actions{display:flex;align-items:center;justify-content:space-between}
+header{height:86px}
+header img{display:block;width:148px;margin-left:-9px}
+nav{gap:30px}
+a{color:inherit;text-decoration:none;font-weight:bold}
+nav a,footer a{font-size:14px}
+a:hover{color:#c7afff}
+a:focus-visible{outline:3px solid #d9baff;outline-offset:6px}
+main{text-align:center;background:linear-gradient(0deg,#f6f5fa 17%,transparent 17%),radial-gradient(ellipse at 50% 47%,#52269c40,transparent 65%),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 54px),#17181d;border-top:1px solid #ffffff12;padding-top:clamp(56px,6vw,90px)}
+small{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:bold;font-size:11px;letter-spacing:.19em;color:#dacaff}
+small:before,small:after{content:"";width:37px;height:2px;background:#9562fb}
+h1{font:normal clamp(62px,7.6vw,114px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.065em;margin:25px 0 32px}
+em{color:#c5a5ff}
+.actions{justify-content:center;gap:14px}
+.actions a{padding:17px 27px;border-radius:7px;background:linear-gradient(120deg,#5823ce,#770fff);border:1px solid #9461ff;min-width:195px;transition:transform .2s}
+.actions a+a{background:#252330;border-color:#716881}
+.actions a:hover{transform:translateY(-3px);color:white;border-color:white}
+.actions span{margin-left:12px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6%;margin-top:clamp(60px,6vw,95px)}
+.photos div{aspect-ratio:5/6;background:url(players.png) 0 center/300.6% 100%;border-radius:15px;box-shadow:0 15px 30px #0c071525}
+.photos div:nth-child(2){background-position:center;transform:translateY(-7%)}
+.photos div:last-child{background-position:right center}
+section{color:#16141d;background:#f6f5fa;padding:clamp(52px,7vw,108px) 0}
+article{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:42px 0;border-top:1px solid #d8d6df}
+article:last-child{border-bottom:1px solid #d8d6df}
+h2{font:normal clamp(36px,4vw,60px)/1 Georgia,serif;letter-spacing:-.05em;margin:0}
+p{margin:0 0 16px;color:#504c5a;line-height:1.65;font-size:18px}
+article a{color:#5c21bd}
+article a:hover{color:#371173;text-decoration:underline}
+footer{padding:32px 0;color:#d7d5df;font-size:14px}
+@media(max-width:720px){
+header{height:70px}header img{width:108px}nav{gap:16px}nav a,footer a{font-size:13px}
+h1{font-size:10.8vw;line-height:1.05;margin:22px 0 28px}
+small{font-size:9px;gap:9px}small:before,small:after{width:20px}
+.actions{gap:9px}.actions a{font-size:14px;padding:15px 10px;min-width:0;flex:1;max-width:180px}.actions span{margin-left:3px}
+.photos{width:100%;gap:2%;margin-top:52px}.photos div{border-radius:8px;aspect-ratio:2/3;background-size:375% 100%}.photos div:first-child{background-position:5% center}.photos div:last-child{background-position:95% center}
+main{background-size:auto;background-image:linear-gradient(0deg,#f6f5fa 12%,transparent 12%),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 34px)}
+article{display:block;padding:28px 0}p{margin:14px 0;font-size:16px}footer{font-size:12px}
+}
 </style>
-<header><img src="logo.png" alt="Pick 6 Pack"><nav><a href="https://x.com/Pick6PackFB">Follow on X</a><a href="https://linktr.ee/pick6pack">All links ↗</a></nav></header>
-<main><div>
+</head>
+<body>
+<header class="wrap"><img src="logo.png" alt="Pick 6 Pack"><nav><a href="#community">Community</a><a href="https://linktr.ee/pick6pack">Socials ↗</a></nav></header>
+<main><div class="wrap">
 <small>WELCOME TO FOOTBALL HEAVEN</small>
-<h1>Bringing You<br>Everything Football.</h1>
-<p>While we rebuild our site, join Pick 6 Pack on Discord for NFL and college football talk, game nights and more.</p>
-<a class="join" href="https://discord.gg/pick6pack">Join Our Discord</a>
+<h1>Bringing You<br>Everything <em>Football.</em></h1>
+<div class="actions"><a href="https://discord.gg/pick6pack">Join Our Discord <span aria-hidden="true">↗</span></a><a href="https://www.picksixfb.com/">Pick Six Games <span aria-hidden="true">↗</span></a></div>
+<div class="photos" aria-hidden="true"><div></div><div></div><div></div></div>
 </div></main>
+<section id="community" aria-label="Community"><div class="wrap">
+<article><h2>From the NFL<br>to the NCAA</h2><div><p>Who’s winning on Saturday? Which rookie gets the start on Sunday? Bring your picks and talk through the weekend’s matchups with the Pack.</p><a href="https://discord.gg/pick6pack">Join the conversation ↗</a></div></article>
+<article><h2>Pick Six Games</h2><div><p>Go head to head with friends on your NFL predictions. Check the stats and rosters before you make your picks.</p><a href="https://www.picksixfb.com/">Explore Pick Six FB ↗</a></div></article>
+</div></section>
+<footer class="wrap">© Pick 6 Pack<nav><a href="https://x.com/Pick6PackFB">Follow on X ↗</a><a href="https://linktr.ee/pick6pack">All links ↗</a></nav></footer>
+</body>
 </html>
