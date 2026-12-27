@@ -1,0 +1,90 @@
+---
+const {full=false}=Astro.props;
+// From https://sznlab.com/sportsbooks. Keep the referral parameters intact.
+const partners=[
+  {
+    name:'PrizePicks', logo:'prizepicks.png', type:"Season-long & weekly pick’em", offer:'Deposit match',
+    color:'#8000ff', accent:'#bd92ff', ink:'#fff',
+    url:'https://app.prizepicks.com/sign-up?invite_code=PR-K6W4ZXB&source=prizepicks&medium=user_referral&campaign=e0488d2d-1290-485c-bda5-c2ccd692e505&content=copy_link'
+  },
+  {
+    name:'Underdog', logo:'underdog.png', type:'Pick’em & best ball', offer:'Bonus pick',
+    color:'#e9b900', accent:'#ffda52', ink:'#161000',
+    url:'https://app.underdogsports.com/register?_branch_match_id=1515409065240174886&utm_source=user_referral&_branch_referrer=H4sIAAAAAAAAAwXBSw6AIAwFwBvB3sS48CAGpHzCp%2BS1xrDx7M5k1SmbtbO5ZZ4RCIFTdEOdLHNzt1JLawRPKscHigSUkS4PfoWwnxnc6Qd5g0w0RgAAAA%3D%3D'
+  },
+  {
+    name:'Dabble', logo:'dabble.png', type:'Real-money player-prop pick’em', offer:'No-deposit bonus',
+    color:'#7141e9', accent:'#bba0ff', ink:'#fff',
+    url:'https://click.dabble.com/GaFA/vd9mixlu'
+  },
+  {
+    name:'Onyx', logo:'onyx.svg', type:'Player-prop odds', offer:'Promo bonus',
+    color:'#f5f6fa', accent:'#f5f6fa', ink:'#101014',
+    url:'https://www.onyxodds.com/?promo_code=SZ316362'
+  }
+];
+const external={target:'_blank',rel:'sponsored nofollow noopener noreferrer'};
+---
+<aside class:list={['partners',{full}]} aria-label="Sponsored offers">
+  <div class="disclosure"><strong>Sponsored</strong> We may earn a referral bonus if you sign up through these links. <b>21+ only where legal.</b> Eligibility and terms vary by partner.</div>
+  <a class="feature" {...external} href="https://go.chalkboard.io/websignup-v1-tt?utm_source=promo&offer=p6p">
+    <img class="watermark" src="/partners/chalkboard.png" alt="" loading="lazy" />
+    <img class="mark" src="/partners/chalkboard.png" alt="" loading="lazy" />
+    <span class="label">Featured partner</span>
+    <strong class="offer">Free pick + 100% deposit boost</strong>
+    <div class="terms"><b>Chalkboard</b> · Player-prop pick’em <span>New users only</span></div>
+    <span class="cta">Claim offer</span>
+  </a>
+  {full && <>
+    <h2>More partner offers</h2>
+    <div class="books">
+      {partners.map(p=><a class="book" {...external} href={p.url} style={{'--button':p.color,'--accent':p.accent,'--ink':p.ink}}>
+        <img class="watermark" src={'/partners/'+p.logo} alt="" loading="lazy" />
+        <div class="identity">
+          <img src={'/partners/'+p.logo} width="44" height="44" alt="" loading="lazy" />
+          <div><b>{p.name}</b><small>{p.type}</small></div>
+        </div>
+        <span class="label">Welcome offer</span>
+        <strong class="offer">{p.offer}</strong>
+        <span class="cta">Claim offer</span>
+      </a>)}
+    </div>
+  </>}
+  <p>Play responsibly. For gambling support, call 1-800-GAMBLER.</p>
+</aside>
+<style>
+.partners{width:89%;max-width:940px;margin:52px auto 0;font:15px/1.4 Source,Arial,sans-serif;color:#51505c;container-type:inline-size}
+.full{width:100%;max-width:none;margin-top:56px;border-top:1px solid #cccbd2;padding-top:23px}
+.disclosure{margin-bottom:12px}
+.disclosure strong,.label,.terms span{font:600 14px/1.25 "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.disclosure strong{color:#22212b;margin-right:10px}
+.feature,.book{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;color:#f7f7fc;background:#14141e;border-radius:17px;padding:22px;--ink:#111118;--button:#fff;--accent:#f7f7fc}
+.feature{align-items:flex-start;padding:30px 21% 30px 3.5%;background:linear-gradient(110deg,#101018 15%,#242430)}
+.mark{width:11%;max-width:118px;position:absolute;right:4%;top:50%;transform:translateY(-50%);border-radius:24%;border:1px solid #ffffff38}
+.watermark{position:absolute;right:9%;bottom:-18%;width:19%;transform:rotate(-15deg);opacity:.075;z-index:-1;border-radius:24%;mix-blend-mode:screen}
+.offer{font:400 clamp(28px,4.4cqw,56px)/1.13 Anton,Impact,sans-serif;text-transform:uppercase;transform:skew(-8deg);margin:8px 0 10px 3px}
+.terms{color:#cdcdda}.terms b{color:white}.terms span{font-size:12px;display:inline-block;margin-left:6px;padding:2px 7px;border:1px solid #ffffff55;border-radius:16px;color:white}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:10px 17px;margin-top:17px;color:var(--ink);background:var(--button);border-radius:9px;font-weight:750}
+.cta:after{content:"→";font:18px Arial}
+a:hover .cta,a:focus-visible .cta{box-shadow:0 4px 21px color-mix(in srgb,var(--button) 38%,transparent)}
+h2{font:740 24px/1.2 Source,sans-serif;letter-spacing:-.025em;margin:30px 0 15px;color:#17171d}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.book{background:radial-gradient(ellipse at bottom right,color-mix(in srgb,var(--button) 30%,#12121b),transparent 62%),linear-gradient(155deg,color-mix(in srgb,var(--button) 10%,#171720),#12121b 55%);border-top:3px solid var(--button);padding:clamp(14px,1.8cqw,23px)}
+.book .watermark{right:-10%;width:57%;bottom:-5%}
+.identity{display:flex;gap:12px;align-items:center;margin-bottom:auto;padding-bottom:32px}
+.identity img{border-radius:27%}
+.identity b{font-size:20px;line-height:1.1}
+small{display:block;color:#cccbdb;font-size:14px;line-height:1.15;margin-top:3px}
+.label{color:var(--accent)}
+.book .offer{font-size:clamp(26px,2.65cqw,36px);margin:5px 0 0 2px}
+p{font-size:14px;margin:12px 0 0}
+@container(max-width:950px){.books{grid-template-columns:repeat(2,1fr)}.book{padding:20px}}
+@container(max-width:590px){
+ .feature{padding:21px}.mark{width:46px;right:18px;top:18px;transform:none}
+ .feature .offer{margin-top:26px;font-size:clamp(26px,7.8cqw,38px);text-wrap:balance}
+ .terms span{display:table;margin:6px 0 0}.feature .watermark{width:42%;right:-4%}
+ .books{gap:12px}.book{padding:15px}.identity{gap:9px;padding-bottom:20px}
+ .identity img{width:35px;height:35px}.identity b{font-size:18px}
+}
+@container(max-width:430px){.books{grid-template-columns:1fr}.book{padding:18px}.book .offer{font-size:29px}.book .watermark{width:38%;right:-3%}}
+</style>

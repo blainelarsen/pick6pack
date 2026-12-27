@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import Partners from '../../components/Partners.astro';
 import {posts} from '../../lib/posts.js';
 import {render} from '../../lib/format.mjs';
 import '../../styles/blog.css';
@@ -22,6 +23,7 @@ const more=posts.filter(p=>p.slug!==post.slug).slice(0,2);
     <div class="end"><a href="/blog/">All stories</a><a href="https://discord.gg/pick6pack">Discuss on Discord</a></div>
   </div>
 </article>
+<Partners />
 <section class="related"><h2>More from Pick 6 Pack</h2>{more.map(p=><a href={p.url}><img src={p.cover} loading="lazy" alt=""/><span>{p.title}</span></a>)}</section>
 </main>
 </Site>

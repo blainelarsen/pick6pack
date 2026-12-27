@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import Partners from '../../components/Partners.astro';
 import {posts,headlines} from '../../lib/posts.js';
 import '../../styles/blog.css';
 const categories=[...new Set(posts.map(p=>p.category))].sort();
@@ -29,6 +30,7 @@ const lineup=[lead,...posts.filter(p=>p!==lead)];
     </div>
    </a>)}
   </section>
+  <Partners full />
  </div>
 </main>
 <script>
