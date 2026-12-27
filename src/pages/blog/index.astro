@@ -1,16 +1,11 @@
 ---
 import Site from '../../layouts/Site.astro';
-import {posts} from '../../lib/posts.js';
+import {posts,headlines} from '../../lib/posts.js';
 import '../../styles/blog.css';
 const categories=[...new Set(posts.map(p=>p.category))].sort();
 const lead=posts.find(p=>!p.archive) ?? posts.find(p=>p.slug.startsWith('breaking-down-nfl-week-18')) ?? posts[0];
 const lineup=[lead,...posts.filter(p=>p!==lead)];
-const headlines=new Map([
- ['Projecting the Packers’ 2025 Roster: Who’s In, Who’s Out, and Key Battles to Watch','Who makes the Packers’ 2025 roster?'],
- ['Aaron Rodgers Free Agency: Giants, Vikings, Seahawks, and Steelers in Bidding War for Star QB','Four possible landing spots for Aaron Rodgers'],
- ['Breaking Down NFL Week 18: Playoff Scenarios And Key Matchups','NFL Week 18: Who’s in, who’s out and what’s at stake'],
- ['NFL Power Rankings - Week 18','Week 18 power rankings: All 32 teams']
-]);
+
 ---
 <Site title="NFL Blog | Pick 6 Pack" description="NFL opinions, game breakdowns, power rankings and roster notes from Pick 6 Pack." image={lead.cover}>
 <main class="journal">

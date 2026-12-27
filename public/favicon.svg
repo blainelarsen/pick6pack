@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#7040df"/>
+  <path fill="white" fill-rule="evenodd" d="M19 12H55Q47 16 44 22H26L24 27H42Q34 42 41 52H6ZM21 36L19 42H32L34 36Z"/>
+  <g transform="rotate(19 50 33)">
+    <path fill="#15111f" d="M50 13Q68 33 50 53Q32 33 50 13"/>
+    <path stroke="white" stroke-width="2.6" stroke-linecap="round" d="M50 23V43M46 27H54M46 33H54M46 39H54"/>
+  </g>
+</svg>

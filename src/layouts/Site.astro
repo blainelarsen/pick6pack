@@ -1,12 +1,14 @@
 ---
 const {title="Pick 6 Pack | NFL Community & Prediction Games", description="Talk NFL with the Pack, play prediction games and read Pick 6 Pack.",image="/houston.jpg"}=Astro.props;
 const blog=Astro.url.pathname.startsWith('/blog/');
-const league=['Schedule','Standings','Stats'];
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content={Astro.generator}><link rel="canonical" href={new URL(Astro.url.pathname,"https://www.picksixpack.com/")} /><title>{title}</title>
 <meta name="description" content={description}>
@@ -22,7 +24,7 @@ const league=['Schedule','Standings','Stats'];
 body{margin:0;background:#09090c;color:#fafafa;font:16px Arial,Helvetica,sans-serif;--violet:#a17bff;--pad:max(6.5vw,(100vw - 1540px)/2)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid #bfaaff;outline-offset:5px}
-header,nav,footer,.buttons,footer div{display:flex;align-items:center}
+header,nav,footer,.buttons{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:0 var(--pad)}
 header{height:86px;border-bottom:1px solid #ffffff26;background:#09090c}
 .brand{width:138px;display:block}
@@ -32,7 +34,7 @@ header,footer{font:600 16px "Barlow Semi Condensed",Arial,sans-serif;letter-spac
 header nav{margin-right:auto;margin-left:clamp(34px,5vw,86px);gap:clamp(22px,2.3vw,42px);height:100%}
 header nav a{position:relative;display:flex;align-items:center;height:100%}
 header nav a[aria-current]:after{content:"";position:absolute;bottom:0;height:3px;inset-inline:0;background:var(--violet)}
-header a:hover,footer a:hover{color:var(--violet)}
+header a:hover{color:var(--violet)}
 .networks,.network,.join{display:flex;align-items:center;justify-content:center}
 .network{width:40px;height:42px;color:#e4e2e9}
 .network svg{width:18px;height:18px}
@@ -56,7 +58,7 @@ svg{display:inline-block;flex:none;vertical-align:middle}
 .buttons a:first-child:hover{background:#8353f0}
 .buttons a+a:hover{background:#31303a}
 footer{min-height:78px;border-top:1px solid #ffffff26;gap:32px;font-size:15px;color:#bcbac7}
-footer div{gap:24px}
+
 .ticks{height:12px;flex:1;background:repeating-linear-gradient(90deg,#ffffff58 0 1px,transparent 1px 72px),repeating-linear-gradient(90deg,#ffffff40 0 1px,transparent 1px 12px) left center/100% 5px no-repeat}
 @media(max-width:960px){
 body{--pad:5vw}.brand{width:113px}
@@ -73,23 +75,23 @@ header{height:68px}.brand{width:94px}
 .home h1{font-size:clamp(56px,19vw,115px);margin:20px 0 17px .04em}
 .home p{max-width:26em;font-size:16px}
 .buttons{margin-top:24px;gap:10px}.buttons a{font-size:clamp(12px,3.5vw,16px);gap:7px;padding:0 4px;flex:1;min-height:51px}
-.buttons svg{width:18px}footer{gap:12px;font-size:13px;letter-spacing:.04em;min-height:68px}footer div{gap:14px}
+.buttons svg{width:18px}footer{gap:12px;font-size:13px;letter-spacing:.04em;min-height:68px}
 }
 @media(max-width:375px){.brand{width:78px}nav{gap:10px;font-size:13px}footer{font-size:12px;gap:8px}.buttons svg{display:none}}
 
-.league span{color:#aaa6b3}
+
 @media(max-width:900px){
  header nav{margin-left:30px;gap:20px}
  .network{width:34px}.join{padding:0 13px;margin-left:12px}
- footer{flex-wrap:wrap;gap:15px;padding-block:24px}footer div{gap:14px}
+ footer{flex-wrap:wrap;gap:15px;padding-block:24px}
 }
 @media(max-width:760px){
  header{height:auto;flex-wrap:wrap;padding-top:10px}
  header nav{order:3;flex-basis:100%;margin:6px 0 0;gap:26px;height:41px;font-size:15px}
  .join{font-size:14px;min-height:36px;gap:7px}
  .join svg{width:18px}.network svg{width:16px}
- .league{order:3;flex-basis:100%}
- footer .ticks{display:none}
+
+
 }
 @media(max-width:410px){
  .brand{width:76px}.network{width:30px}.join{margin-left:6px;padding:0 10px}
@@ -114,6 +116,6 @@ header{height:68px}.brand{width:94px}
 </header>
 <slot />
 
-<footer><span>© {new Date().getFullYear()} Pick 6 Pack</span><span class="ticks"></span><div class="league"><span>NFL.com</span>{league.map(label=><a target="_blank" rel="noopener" href={'https://www.nfl.com/'+(label==='Schedule'?'schedules':label.toLowerCase())+'/'}>{label}</a>)}</div><span class="ticks"></span><a href="https://beacons.ai/pick6pack">All links</a></footer>
+<footer><span>© {new Date().getFullYear()} Pick 6 Pack</span><span class="ticks"></span></footer>
 </body>
 </html>

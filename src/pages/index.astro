@@ -1,8 +1,15 @@
 ---
+import {posts,headlines} from '../lib/posts.js';
+const games=[
+ ['Daily Player','Identify today’s mystery NFL player in six guesses.','daily-player'],
+ ['Season Predictor','Pick the winner of every game and see who makes the playoffs.','nfl-schedule-predictor'],
+ ['$15 Lineup','Build a five-player offense on a $15 budget and challenge a friend.','15-lineup']
+];
 import Site from "../layouts/Site.astro";
 ---
 <Site>
-<main class="home">
+<main>
+<section class="home">
 <img class="portrait" fetchpriority="high" src="/houston.jpg" alt="Houston Texans receiver wearing number 80 on the field">
 <div>
 <div class="eyebrow">WELCOME TO FOOTBALL HEAVEN</div>
@@ -12,5 +19,62 @@ import Site from "../layouts/Site.astro";
 <a href="https://discord.gg/pick6pack"><svg width="24" height="20" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20.3 2A20 20 0 0 0 15.5.5l-.7 1.4a18 18 0 0 0-5.6 0L8.5.5A20 20 0 0 0 3.7 2C1 6 .1 10 .3 15.6a19 19 0 0 0 5.9 3l1.3-2a14 14 0 0 1-2.2-1.1l.6-.5a14 14 0 0 0 12.2 0l.6.5a14 14 0 0 1-2.2 1.1l1.3 2a19 19 0 0 0 5.9-3C24 10 23 6 20.3 2ZM8 12.8a2.1 2.4 0 1 0 0-4.8 2.1 2.4 0 1 0 0 4.8Zm8 0a2.1 2.4 0 1 0 0-4.8 2.1 2.4 0 1 0 0 4.8Z"/></svg>Join our Discord</a>
 <a href="https://www.picksixfb.com/">Pick Six Games</a>
 </div></div>
+</section>
+<section class="press">
+ <div class="bar"><h2>From the blog</h2><a href="/blog/">All stories</a></div>
+ <div class="coverage">
+ {posts.slice(0,3).map(p=><a href={p.url}>
+   <img loading="lazy" src={p.cover} alt="" />
+   <div><span>{p.category}</span>
+   <h3>{headlines.get(p.title) ?? p.title}</h3>
+   <small>By {p.author} &nbsp; · &nbsp; <time datetime={p.date}>{p.published}</time></small></div>
+ </a>)}
+ </div>
+</section>
+<section class="games">
+ <img src="/nfl-128457.jpg" alt="A packed stadium in San Francisco on game day" loading="lazy"/>
+ <div>
+  <div class="bar"><h2>Pick Six Games</h2><a href="https://www.picksixfb.com/#toolkit" target="_blank" rel="noopener">All games</a></div>
+  {games.map(([name,description,slug])=><a class="game" target="_blank" rel="noopener" href={'https://www.picksixfb.com/'+slug}>
+   <div><h3>{name}</h3><p>{description}</p></div><span>Play</span>
+  </a>)}
+ </div>
+</section>
 </main>
+<style>
+@font-face{font-family:Source;src:url(/source-sans-3.woff2);font-weight:200 900;font-display:swap}
+.press,.games{padding:clamp(46px,5vw,90px) var(--pad);font:17px/1.4 Source,Arial,sans-serif}
+.press{background:#fdfdfb;color:#161519}
+.bar,.game{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{border-bottom:2px solid;padding-bottom:17px}
+.bar h2{font:400 clamp(29px,3vw,48px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.bar a,.coverage span,.game span{font:600 15px "Barlow Semi Condensed",sans-serif;text-transform:uppercase;letter-spacing:.065em;color:#6133bd}
+.bar a{border-bottom:1px solid;padding:5px 0}
+.bar a:hover{border-width:2px}
+.coverage{display:grid;grid-template-columns:repeat(3,1fr);gap:2.1vw;margin-top:28px}
+.coverage img,.games img{display:block;width:100%;object-fit:cover}
+.coverage img{aspect-ratio:1.8;margin-bottom:17px}
+.coverage img[src="/nfl-29401905.jpg"]{object-position:50% 63%}
+h3{font:720 clamp(24px,2vw,34px)/1.1 Source,sans-serif;letter-spacing:-.025em;margin:6px 0 12px;overflow-wrap:anywhere;text-wrap:pretty}
+.coverage a:hover h3{color:#6133bd}
+small{color:#57555f;font-size:15px}
+.games{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.games img{height:100%;max-height:560px;object-position:center;filter:grayscale(1) contrast(1.1)}
+.games .bar a,.game:hover h3{color:var(--violet)}
+.game{border-bottom:1px solid #ffffff38;padding:24px 0}
+.game h3{margin:0 0 6px}
+.game p{margin:0;color:#c1bfcc;max-width:24em}
+.game span{border:1px solid #ffffff54;color:white;padding:10px 21px;border-radius:5px}
+.game:hover span{background:#7040df;border-color:#7040df}
+@media(max-width:760px){
+ .coverage,.games{grid-template-columns:1fr;gap:22px}
+ .coverage a:not(:first-child){display:grid;grid-template-columns:28% 1fr;gap:15px;align-items:center;border-top:1px solid #ddd;padding-top:20px}
+ .coverage a:not(:first-child) img{aspect-ratio:1;margin:0}
+ .coverage a:not(:first-child) h3{font-size:21px;margin:4px 0}
+ .games img{aspect-ratio:2.2;height:auto}
+ .game span{padding:9px 14px}
+ .game p{font-size:16px}
+ .bar a{font-size:14px}
+}
+</style>
 </Site>
