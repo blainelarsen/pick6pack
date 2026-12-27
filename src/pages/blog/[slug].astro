@@ -8,19 +8,20 @@ const {post}=Astro.props;
 const more=posts.filter(p=>p.slug!==post.slug).slice(0,2);
 ---
 <Site title={post.title+' | Pick 6 Pack'} description={post.summary} image={post.cover}>
-<main>
+<main class="reading">
 <article>
   <div class="article-top">
-    <div class="tag"><a href="/blog/">Blog</a> / {post.category}{post.archive && <span>Archive</span>}</div>
+    <div class="tag"><a href="/blog/">NFL Blog</a> / {post.category}</div>
     <h1>{post.title}</h1>
+    <p class="deck">{post.summary}</p>
     <div class="meta"><b>By {post.author}</b><time datetime={post.date}>{post.published}</time><span>{post.minutes} min read</span></div>
   </div>
   <div class="paper">
     <div class="art banner"><img src={post.cover} alt="" /></div>
     <div class="prose" set:html={render(post.body)} />
-    <div class="end"><a href="/blog/">All posts</a><a href="https://discord.gg/pick6pack">Discuss on Discord</a></div>
+    <div class="end"><a href="/blog/">All stories</a><a href="https://discord.gg/pick6pack">Discuss on Discord</a></div>
   </div>
 </article>
-<section class="related"><h2>More from the Pack</h2>{more.map(p=><a href={p.url}>{p.title}</a>)}</section>
+<section class="related"><h2>More from Pick 6 Pack</h2>{more.map(p=><a href={p.url}><img src={p.cover} loading="lazy" alt=""/><span>{p.title}</span></a>)}</section>
 </main>
 </Site>

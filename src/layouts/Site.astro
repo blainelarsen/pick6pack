@@ -1,12 +1,7 @@
 ---
 const {title="Pick 6 Pack | NFL Community & Prediction Games", description="Talk NFL with the Pack, play prediction games and read Pick 6 Pack.",image="/houston.jpg"}=Astro.props;
-const navigation = [
-  { label: "Blog", href: "/blog/" },
-  { label: "Schedule", href: "https://www.nfl.com/schedules/" },
-  { label: "Standings", href: "https://www.nfl.com/standings/" },
-  { label: "Stats", href: "https://www.nfl.com/stats/" },
-  { label: "Socials", href: "https://linktr.ee/pick6pack" }
-];
+const blog=Astro.url.pathname.startsWith('/blog/');
+const league=['Schedule','Standings','Stats'];
 ---
 <!doctype html>
 <html lang="en">
@@ -32,10 +27,18 @@ header,footer{justify-content:space-between;padding:0 var(--pad)}
 header{height:86px;border-bottom:1px solid #ffffff26;background:#09090c}
 .brand{width:138px;display:block}
 .brand img{width:108%;height:44px;object-fit:cover;display:block;margin-left:-5%}
-nav,footer{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:600;letter-spacing:.065em;text-transform:uppercase}
-nav{gap:clamp(24px,3vw,62px);font-size:17px}
-nav a:hover,footer a:hover{color:var(--violet)}
-nav a:last-child{display:flex;align-items:center;gap:10px;border-left:1px solid #ffffff42;padding-left:clamp(24px,3vw,62px)}
+
+header,footer{font:600 16px "Barlow Semi Condensed",Arial,sans-serif;letter-spacing:.055em;text-transform:uppercase}
+header nav{margin-right:auto;margin-left:clamp(34px,5vw,86px);gap:clamp(22px,2.3vw,42px);height:100%}
+header nav a{position:relative;display:flex;align-items:center;height:100%}
+header nav a[aria-current]:after{content:"";position:absolute;bottom:0;height:3px;inset-inline:0;background:var(--violet)}
+header a:hover,footer a:hover{color:var(--violet)}
+.networks,.network,.join{display:flex;align-items:center;justify-content:center}
+.network{width:40px;height:42px;color:#e4e2e9}
+.network svg{width:18px;height:18px}
+.join{background:#7040df;gap:10px;border-radius:6px;min-height:42px;padding:0 19px;margin-left:22px;letter-spacing:.045em}
+.join svg{width:21px;height:18px}
+header .join:hover{background:#8152eb;color:white}
 svg{display:inline-block;flex:none;vertical-align:middle}
 .home{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:max(640px,calc(100svh - 164px));padding:clamp(64px,7vh,110px) var(--pad)}
 .portrait{position:absolute;inset:0 0 0 auto;width:63%;z-index:-3;object-fit:cover;object-position:50% 7%;filter:grayscale(100%) contrast(1.17)}
@@ -56,12 +59,12 @@ footer{min-height:78px;border-top:1px solid #ffffff26;gap:32px;font-size:15px;co
 footer div{gap:24px}
 .ticks{height:12px;flex:1;background:repeating-linear-gradient(90deg,#ffffff58 0 1px,transparent 1px 72px),repeating-linear-gradient(90deg,#ffffff40 0 1px,transparent 1px 12px) left center/100% 5px no-repeat}
 @media(max-width:960px){
-body{--pad:5vw}nav{font-size:16px;gap:22px}.brand{width:113px}
+body{--pad:5vw}.brand{width:113px}
 .portrait{width:67%;object-position:36% top}.home p{max-width:45vw}
 .buttons a{font-size:15px;padding:0 17px}.home{min-height:max(580px,calc(100svh - 164px))}
 }
 @media(max-width:740px){
-header{height:68px}.brand{width:94px}nav{gap:15px;font-size:14px;letter-spacing:.045em}nav a:last-child{display:none}
+header{height:68px}.brand{width:94px}
 .home{align-items:flex-end;padding:clamp(245px,76vw,445px) 6vw 44px;min-height:calc(100svh - 136px)}
 .portrait{width:100%;height:clamp(410px,132vw,750px);object-position:50% 15%;mask-image:linear-gradient(black 58%,transparent 94%)}
 .home:before{background:linear-gradient(180deg,transparent 0%,#09090c35 32%,#09090c 83%) top/100% clamp(410px,132vw,750px) no-repeat}
@@ -73,15 +76,44 @@ header{height:68px}.brand{width:94px}nav{gap:15px;font-size:14px;letter-spacing:
 .buttons svg{width:18px}footer{gap:12px;font-size:13px;letter-spacing:.04em;min-height:68px}footer div{gap:14px}
 }
 @media(max-width:375px){.brand{width:78px}nav{gap:10px;font-size:13px}footer{font-size:12px;gap:8px}.buttons svg{display:none}}
-nav a[aria-current]{color:var(--violet)}
-@media(max-width:450px){nav{gap:11px;font-size:13px}.brand{width:79px}}
-@media(max-width:360px){nav{gap:8px;letter-spacing:0;font-size:12px}.brand{width:64px}}
+
+.league span{color:#aaa6b3}
+@media(max-width:900px){
+ header nav{margin-left:30px;gap:20px}
+ .network{width:34px}.join{padding:0 13px;margin-left:12px}
+ footer{flex-wrap:wrap;gap:15px;padding-block:24px}footer div{gap:14px}
+}
+@media(max-width:760px){
+ header{height:auto;flex-wrap:wrap;padding-top:10px}
+ header nav{order:3;flex-basis:100%;margin:6px 0 0;gap:26px;height:41px;font-size:15px}
+ .join{font-size:14px;min-height:36px;gap:7px}
+ .join svg{width:18px}.network svg{width:16px}
+ .league{order:3;flex-basis:100%}
+ footer .ticks{display:none}
+}
+@media(max-width:410px){
+ .brand{width:76px}.network{width:30px}.join{margin-left:6px;padding:0 10px}
+}
+@media(max-width:350px){.join svg{display:none}.brand{width:68px}.join{padding:0 7px}}
 </style>
 </head>
 <body>
-<header id="masthead"><a class="brand" href="/"><img alt="Pick 6 Pack" src="/logo.png"></a><nav aria-label="NFL links">{navigation.map(({ href, label }) => <a aria-current={href==="/blog/" && Astro.url.pathname.startsWith(href) ? "page" : undefined} href={href}>{label}</a>)}</nav></header>
+<header id="masthead">
+ <a class="brand" href="/"><img alt="Pick 6 Pack" src="/logo.png"></a>
+ <nav aria-label="Main">
+  <a href="/" aria-current={!blog?'page':undefined}>Home</a>
+  <a href="/blog/" aria-current={blog?'page':undefined}>Blog</a>
+  <a href="https://www.picksixfb.com/" target="_blank" rel="noopener" aria-label="Pick Six Games (opens in new tab)">Pick Six Games</a>
+ </nav>
+ <div class="networks">
+  <a class="network" href="https://x.com/Pick6PackFB" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.7l-5.2-6.9L5.1 22H2l7.6-8.7L1.5 2h6.9l4.7 6.3zm-1.4 18h1.8L7.3 3.9h-2z"/></svg></a>
+  <a class="network" href="https://instagram.com/pick6pack" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".4"/></svg></a>
+  <a class="network" href="https://www.tiktok.com/@pick6pack" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 1h4c.2 3.4 2.4 5.6 6 6v4a10 10 0 0 1-6-2v7a7.4 7.4 0 1 1-8-7.4v4.2a3.3 3.3 0 1 0 4 3.2z"/></svg></a>
+  <a class="join" href="https://discord.gg/pick6pack" target="_blank" rel="noopener"><svg width="24" height="20" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20.3 2A20 20 0 0 0 15.5.5l-.7 1.4a18 18 0 0 0-5.6 0L8.5.5A20 20 0 0 0 3.7 2C1 6 .1 10 .3 15.6a19 19 0 0 0 5.9 3l1.3-2a14 14 0 0 1-2.2-1.1l.6-.5a14 14 0 0 0 12.2 0l.6.5a14 14 0 0 1-2.2 1.1l1.3 2a19 19 0 0 0 5.9-3C24 10 23 6 20.3 2ZM8 12.8a2.1 2.4 0 1 0 0-4.8 2.1 2.4 0 1 0 0 4.8Zm8 0a2.1 2.4 0 1 0 0-4.8 2.1 2.4 0 1 0 0 4.8Z"/></svg>Join Discord</a>
+ </div>
+</header>
 <slot />
 
-<footer><span>© {new Date().getFullYear()} Pick 6 Pack</span><span class="ticks"></span><div><a href="https://x.com/Pick6PackFB">Follow on X</a><a href="https://linktr.ee/pick6pack">All links</a></div></footer>
+<footer><span>© {new Date().getFullYear()} Pick 6 Pack</span><span class="ticks"></span><div class="league"><span>NFL.com</span>{league.map(label=><a target="_blank" rel="noopener" href={'https://www.nfl.com/'+(label==='Schedule'?'schedules':label.toLowerCase())+'/'}>{label}</a>)}</div><span class="ticks"></span><a href="https://linktr.ee/pick6pack">All links</a></footer>
 </body>
 </html>

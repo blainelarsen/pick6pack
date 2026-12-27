@@ -3,28 +3,54 @@ import Site from '../../layouts/Site.astro';
 import {posts} from '../../lib/posts.js';
 import '../../styles/blog.css';
 const categories=[...new Set(posts.map(p=>p.category))].sort();
+const lead=posts.find(p=>!p.archive) ?? posts.find(p=>p.slug.startsWith('breaking-down-nfl-week-18')) ?? posts[0];
+const lineup=[lead,...posts.filter(p=>p!==lead)];
+const headlines=new Map([
+ ['Projecting the Packers’ 2025 Roster: Who’s In, Who’s Out, and Key Battles to Watch','Who makes the Packers’ 2025 roster?'],
+ ['Aaron Rodgers Free Agency: Giants, Vikings, Seahawks, and Steelers in Bidding War for Star QB','Four possible landing spots for Aaron Rodgers'],
+ ['Breaking Down NFL Week 18: Playoff Scenarios And Key Matchups','NFL Week 18: Who’s in, who’s out and what’s at stake'],
+ ['NFL Power Rankings - Week 18','Week 18 power rankings: All 32 teams']
+]);
 ---
-<Site title="The Blog | Pick 6 Pack" description="NFL opinions, game breakdowns, power rankings and roster notes from Pick 6 Pack." image={posts[0].cover}>
+<Site title="NFL Blog | Pick 6 Pack" description="NFL opinions, game breakdowns, power rankings and roster notes from Pick 6 Pack." image={lead.cover}>
 <main class="journal">
-  <div class="journal-top">
-    <h1>The <span>Blog.</span></h1>
-    <label>Topic <select aria-label="Filter by topic"><option value="">All topics</option>{categories.map(c=><option>{c}</option>)}</select></label>
+ <div class="edition">
+  <div class="desk">
+   <h1>NFL Blog</h1>
+   <select aria-label="Filter by topic"><option value="">All stories</option>{categories.map(c=><option>{c}</option>)}</select>
+   <div class="topics" role="group" aria-label="Filter by topic">
+    <button aria-pressed="true" data-filter="">All stories</button>
+    {categories.map(c=><button aria-pressed="false" data-filter={c}>{c}</button>)}
+   </div>
   </div>
   <section class="stories" aria-label="NFL posts">
-    {posts.map((post,i)=><a class="story" href={post.url} data-topic={post.category}>
-      <div class="art"><img src={post.cover} alt="" loading={i>3?'lazy':'eager'} /></div>
-      <div class="details">
-        <div class="tag">{post.category}{post.archive && <span>Archive</span>}</div>
-        <h2>{post.title}</h2>
-        <p>{post.summary}</p>
-        <div class="meta"><b>{post.author}</b><time datetime={post.date}>{post.published}</time><span>{post.minutes} min read</span></div>
-      </div>
-    </a>)}
+   {lineup.map((post,i)=><a class:list={['story',{lead:i===0}]} href={post.url} data-topic={post.category}>
+    <div class="art"><img src={post.cover} alt="" loading={i>3?'lazy':'eager'} /></div>
+    <div class="details">
+     <div class="tag">{post.category}</div>
+     <h2>{headlines.get(post.title) ?? post.title}</h2>
+     <p>{post.summary}</p>
+     <div class="meta"><b>By {post.author}</b><time datetime={post.date}>{post.published}</time><span>{post.minutes} min read</span></div>
+    </div>
+   </a>)}
   </section>
+ </div>
 </main>
 <script>
- const select=document.querySelector('select')!;
- function filter(){document.querySelectorAll<HTMLAnchorElement>('.story').forEach(el=>el.hidden=!!select.value && el.dataset.topic!==select.value)}
- select.addEventListener('change',filter); window.addEventListener('pageshow',filter);filter();
+ const topics=document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+ const stories=document.querySelectorAll<HTMLAnchorElement>('.story');
+ const picker=document.querySelector<HTMLSelectElement>('.desk select')!;
+ function filter(value:string){
+   picker.value=value;
+   topics.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.filter===value)));
+   let count=0;
+   stories.forEach(s=>{
+     s.hidden=!!value && value!==s.dataset.topic;
+     s.classList.toggle('lead',!s.hidden && count++===0);
+   });
+ }
+ topics.forEach(button=>button.onclick=()=>filter(button.dataset.filter!));
+ picker.onchange=()=>filter(picker.value);
+ window.addEventListener('pageshow',()=>filter(picker.value));
 </script>
 </Site>

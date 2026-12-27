@@ -80,9 +80,9 @@ $('.tools').onclick=e=>{
 $('#preview').onclick=async()=>{
  try{
  const p=data(),v=await api('preview',{body:p.body})
- $('dialog .tag').textContent=p.category+(p.archive?' / Archive':'')
+ $('dialog .tag').textContent='NFL Blog / '+p.category
  $('dialog h1').textContent=p.title||'Untitled post'
- $('dialog .meta').textContent=[p.author,p.date,v.minutes+' min read'].join('   ·   ')
+ $('dialog .deck').textContent=p.summary; $('dialog .meta').textContent=['By '+p.author,p.date,v.minutes+' min read'].join('   ·   ')
  $('dialog img').src=p.cover;$('.prose').innerHTML=v.html;$('dialog').showModal();$('dialog').scrollTop=0
  }catch(e){info(e.message)}
 }

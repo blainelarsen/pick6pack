@@ -97,7 +97,7 @@ const server=http.createServer(async(req,res)=>{
  try{
  if(req.headers.host!==host)return send(403,'text/plain','Forbidden');
  if(req.method==='GET'){
-   const assets={'/':['tools/editor.html','text/html; charset=utf-8'],'/editor.js':['tools/editor.js','text/javascript'],'/blog.css':['src/styles/blog.css','text/css'],'/logo.png':['public/logo.png','image/png'],'/anton.woff2':['public/anton.woff2','font/woff2'],'/barlow-semi-condensed.woff2':['public/barlow-semi-condensed.woff2','font/woff2']};
+   const assets={'/newsreader.woff2':['public/newsreader.woff2','font/woff2'],'/source-sans-3.woff2':['public/source-sans-3.woff2','font/woff2'],'/':['tools/editor.html','text/html; charset=utf-8'],'/editor.js':['tools/editor.js','text/javascript'],'/blog.css':['src/styles/blog.css','text/css'],'/logo.png':['public/logo.png','image/png'],'/anton.woff2':['public/anton.woff2','font/woff2'],'/barlow-semi-condensed.woff2':['public/barlow-semi-condensed.woff2','font/woff2']};
    const pair=coverPattern.test(req.url)?['public'+req.url,'image/jpeg']:Object.hasOwn(assets,req.url)?assets[req.url]:null;
    if(pair && fs.existsSync(pair[0]))return send(200,pair[1],fs.readFileSync(pair[0]));
    return send(404,'text/plain','Not found');
