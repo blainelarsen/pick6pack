@@ -1,0 +1,108 @@
+---
+const plays = [
+ {yards:38,need:2,clock:'1:42',score:'20–21',question:'Down one with a timeout left. Do you try a 56-yard field goal or keep the drive alive?',options:[
+  ['Run','A first down lets you drain the clock before a shorter kick. A stop gives your opponent the ball near midfield.'],
+  ['Pass','A quick throw can beat a stacked box. An incompletion leaves you chasing a stop with one timeout.'],
+  ['Kick','A 56-yarder gives you the lead if it’s good. Your defense still has to keep them out of field goal range.']]},
+ {yards:3,need:3,clock:'0:05',score:'24–27',question:'Fourth and goal. Five seconds left. Do you play for overtime or take one shot at the win?',options:[
+  ['Run','Three yards wins it. A draw can catch a defense expecting a pass, but there’s no time for a second try.'],
+  ['Pass','Motion can help reveal man coverage. You still need a receiver to get open in a crowded end zone.'],
+  ['Kick','A short kick can tie it. You give up the chance to win in regulation and put the game in overtime.']]},
+ {yards:46,need:1,clock:'2:09',score:'17–14',question:'Up three. Your opponent is out of timeouts. Do you trust your offense for one yard or pin them deep?',options:[
+  ['Run','A successful sneak lets you run out the clock after the two-minute warning. A stop leaves them close to field goal range.'],
+  ['Pass','Play action can free a tight end behind the linebackers. A sack gives the other team an even shorter field.'],
+  ['Punt','A good bounce could leave them inside their own 10. A touchback buys just 26 yards of field position.']]}
+];
+const first=plays[0];
+---
+<section id="play-call" aria-labelledby="call-title">
+ <div class="board">
+  <div class="score"><b data-score>{first.score}</b><span>4th quarter</span><b data-clock>{first.clock}</b></div>
+  <svg viewBox="0 0 600 195" aria-hidden="true">
+   <defs>
+    <pattern id="turf" width="100" height="195" patternUnits="userSpaceOnUse">
+     <path fill="#ffffff06" d="M0 0h50v195H0z"/>
+     <path stroke="#ffffff60" d="M0 0v195M50 0v195"/>
+     <path stroke="#ffffff85" stroke-width="6" stroke-dasharray="1 9" d="M0 77h100M0 118h100"/>
+    </pattern>
+   </defs>
+   <rect width="500" height="195" fill="url(#turf)"/>
+   {[40,30,20,10].map((n,i)=><g>
+    <text x={100*(i+1)} y="172">{n}</text>
+    <text transform={'translate('+100*(i+1)+' 23) rotate(180)'}>{n}</text>
+   </g>)}
+   <rect x="500" width="100" height="195" fill="#6133bd"/>
+   <text class="zone" transform="translate(570 97) rotate(-90)">P6P</text>
+   <path data-marker stroke="#ffcf45" stroke-width="4" d="M140 0v195"/>
+   <g data-ball transform="translate(120 0)">
+    <path stroke="#84b4ff" stroke-width="4" d="M0 0v195"/>
+    <g transform="translate(0 97) rotate(-30)">
+     <path fill="#ab5736" stroke="white" stroke-width="3" d="M-22 0Q0-25 22 0Q0 25-22 0Z"/>
+     <path stroke="white" stroke-width="2" d="M-12 0h24M-6-4v8M0-4v8M6-4v8"/>
+    </g>
+   </g>
+  </svg>
+  <div class="down"><b data-down>4th &amp; 2</b><span data-position>Opponent’s 38</span></div>
+ </div>
+ <div class="decision">
+  <h2 id="call-title">You make the call</h2>
+  <p data-question aria-live="polite">{first.question}</p>
+  <div class="options">{first.options.map(([name])=><button aria-pressed="false">{name}</button>)}</div>
+  <div data-feedback aria-live="polite"></div>
+  <div class="actions"><button data-next>Next scenario</button><button data-copy hidden>Copy my call</button></div>
+  <textarea aria-label="Your call to share" hidden readonly></textarea>
+ </div>
+</section>
+<script define:vars={{plays}}>
+ const root=document.getElementById('play-call');
+ const el=s=>root.querySelector(s);
+ const options=[...root.querySelectorAll('.options button')];
+ let round=0,choice='';
+ options.forEach((btn,i)=>btn.onclick=()=>{
+   options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   choice=plays[round].options[i][0];
+   el('[data-feedback]').textContent=plays[round].options[i][1];
+   el('[data-copy]').hidden=false;
+   el('[data-copy]').textContent='Copy my call';
+   el('textarea').hidden=true;
+ });
+ el('[data-next]').onclick=()=>{
+   round=(round+1)%plays.length;
+   const p=plays[round],x=500-10*p.yards;
+   el('[data-ball]').setAttribute('transform','translate('+x+' 0)');
+   el('[data-marker]').setAttribute('d','M'+(x+p.need*10)+' 0v195');
+   el('[data-score]').textContent=p.score;
+   el('[data-clock]').textContent=p.clock;
+   el('[data-down]').textContent='4th & '+(p.yards===p.need?'goal':p.need);
+   el('[data-position]').textContent='Opponent’s '+p.yards;
+   el('[data-question]').textContent=p.question;
+   options.forEach((b,i)=>{b.textContent=p.options[i][0];b.setAttribute('aria-pressed','false')});
+   el('[data-feedback]').textContent='';
+   el('[data-copy]').hidden=el('textarea').hidden=true;
+ };
+ el('[data-copy]').onclick=async()=>{
+   const p=plays[round];
+   const text=[p.score,'Q4 '+p.clock,el('[data-down]').textContent+' at the opponent’s '+p.yards,'My call: '+choice+'. What’s yours?'].join(' · ');
+   try{await navigator.clipboard.writeText(text);el('[data-copy]').textContent='Copied'}
+   catch{const box=el('textarea');box.hidden=false;box.value=text;box.select()}
+ };
+</script>
+<style>
+#play-call{padding:clamp(44px,5vw,90px) var(--pad);background:#14131b;border-top:1px solid #ffffff25;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;font:18px/1.4 Source,Arial,sans-serif}
+.score,.down,.actions,.options{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.score,.down{text-transform:uppercase;font:600 17px "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;color:#c6c3d1;padding:12px 0}
+b{font-size:23px;color:white}
+svg{width:100%;background:#214e41;border-block:2px solid #ffffffb0}
+text{font:400 32px Anton,sans-serif;fill:#ffffffbd;text-anchor:middle}
+.zone{fill:white;font-size:48px;letter-spacing:.05em}
+h2{font:400 clamp(35px,4vw,66px)/1.1 Anton,sans-serif;text-transform:uppercase;transform:skew(-5deg);margin:0}
+p{font-size:clamp(18px,1.6vw,24px);max-width:42ch}
+button{font:650 17px Source,Arial,sans-serif;color:white;cursor:pointer}
+.options button{flex:1;border:1px solid #ffffff60;padding:12px 0;background:transparent;border-radius:5px}
+.options button:hover,.options button[aria-pressed=true]{background:#7040df;border-color:#a17bff}
+.actions button{border:none;background:none;color:#beabff;padding:13px 0}
+.actions button:hover{text-decoration:underline}
+[data-feedback]:not(:empty){margin-top:18px;color:#dfdce9}
+textarea{width:100%;min-height:80px;font:inherit}
+@media(max-width:760px){#play-call{grid-template-columns:1fr;gap:18px}.score,.down{font-size:14px}b{font-size:19px}}
+</style>

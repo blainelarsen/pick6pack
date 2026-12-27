@@ -1,5 +1,6 @@
 ---
 import {posts,headlines} from '../lib/posts.js';
+import PlayCall from '../components/PlayCall.astro';
 const games=[
  ['Daily Player','Identify today’s mystery NFL player in six guesses.','daily-player'],
  ['Season Predictor','Pick the winner of every game and see who makes the playoffs.','nfl-schedule-predictor'],
@@ -20,7 +21,8 @@ import Site from "../layouts/Site.astro";
 <a href="https://www.picksixfb.com/">Pick Six Games</a>
 </div></div>
 </section>
-<section class="press">
+<PlayCall />
+<section class="press" id="stories">
  <div class="bar"><h2>From the blog</h2><a href="/blog/">All stories</a></div>
  <div class="coverage">
  {posts.slice(0,3).map(p=><a href={p.url}>
@@ -31,7 +33,7 @@ import Site from "../layouts/Site.astro";
  </a>)}
  </div>
 </section>
-<section class="games">
+<section class="games" id="games">
  <img src="/nfl-128457.jpg" alt="A packed stadium in San Francisco on game day" loading="lazy"/>
  <div>
   <div class="bar"><h2>Pick Six Games</h2><a href="https://www.picksixfb.com/#toolkit" target="_blank" rel="noopener">All games</a></div>
@@ -40,8 +42,20 @@ import Site from "../layouts/Site.astro";
   </a>)}
  </div>
 </section>
+<section class="community" id="community">
+ <div>
+  <h2>Game day with the Pack</h2>
+  <p>Who’s on upset alert? Which rookie deserves more snaps? Bring your Sunday picks to Discord and talk through the calls that changed the game.</p>
+ </div>
+ <a href="https://discord.gg/pick6pack" target="_blank" rel="noopener">Join the conversation</a>
+</section>
 </main>
 <style>
+.community{display:flex;align-items:center;justify-content:space-between;gap:30px;background:#6032c3;padding:clamp(38px,5vw,82px) var(--pad);flex-wrap:wrap}
+.community h2{font:400 clamp(32px,4vw,62px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;transform:skew(-5deg);margin:0}
+.community p{font:400 clamp(17px,1.4vw,22px)/1.45 Source,Arial,sans-serif;margin:16px 0 0;max-width:53ch}
+.community a{background:white;color:#181024;font:bold 16px Arial,sans-serif;padding:18px 24px;border-radius:6px}
+.community a:hover{background:#181024;color:white}
 @font-face{font-family:Source;src:url(/source-sans-3.woff2);font-weight:200 900;font-display:swap}
 .press,.games{padding:clamp(46px,5vw,90px) var(--pad);font:17px/1.4 Source,Arial,sans-serif}
 .press{background:#fdfdfb;color:#161519}

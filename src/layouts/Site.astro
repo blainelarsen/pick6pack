@@ -97,6 +97,17 @@ header{height:68px}.brand{width:94px}
  .brand{width:76px}.network{width:30px}.join{margin-left:6px;padding:0 10px}
 }
 @media(max-width:350px){.join svg{display:none}.brand{width:68px}.join{padding:0 7px}}
+footer.site-footer{display:block;background:#0b0b10;color:#d0ced9;padding:0 var(--pad);font:16px/1.5 Arial,sans-serif;text-transform:none;letter-spacing:0}
+.foot-grid{display:grid;grid-template-columns:1.65fr 1fr 1fr .75fr;gap:4vw;padding:56px 0 46px}
+.foot-grid .brand{width:155px}
+.foot-grid p{color:#aba9b6;max-width:27ch;margin:16px 0 0;line-height:1.55}
+.foot-grid h2,.copyright{font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.foot-grid h2{margin:9px 0 14px;color:var(--violet)}
+.foot-grid a{display:block;width:fit-content;padding:6px 0}
+.foot-grid a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.copyright{display:flex;gap:24px;align-items:center;padding:23px 0;border-top:1px solid #ffffff24;color:#aaa8b8}
+@media(max-width:800px){.foot-grid{grid-template-columns:repeat(3,1fr);padding:32px 0;gap:22px 14px;font-size:15px}.foot-grid section:first-child{grid-column:1/-1}.foot-grid p{max-width:45ch;margin-top:4px}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid section:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px}.foot-grid section:last-child h2{width:100%;margin-bottom:5px}}
 </style>
 </head>
 <body>
@@ -116,6 +127,33 @@ header{height:68px}.brand{width:94px}
 </header>
 <slot />
 
-<footer><span>© {new Date().getFullYear()} Pick 6 Pack</span><span class="ticks"></span></footer>
+<footer class="site-footer">
+ <div class="foot-grid">
+  <section>
+   <a class="brand" href="/"><img src="/logo.png" alt="Pick 6 Pack"></a>
+   <p>An independent community for NFL fans who love making picks and talking football.</p>
+  </section>
+  <section>
+   <h2>Explore</h2>
+   <a href="/blog/">NFL Blog</a>
+   <a href="/#play-call">You make the call</a>
+   <a href="/#community">Community</a>
+  </section>
+  <section>
+   <h2>Pick Six Games</h2>
+   <a href="https://www.picksixfb.com/daily-player" target="_blank" rel="noopener">Daily Player</a>
+   <a href="https://www.picksixfb.com/nfl-schedule-predictor" target="_blank" rel="noopener">Season Predictor</a>
+   <a href="https://www.picksixfb.com/15-lineup" target="_blank" rel="noopener">$15 Lineup</a>
+  </section>
+  <section>
+   <h2>Connect</h2>
+   <a href="https://discord.gg/pick6pack" target="_blank" rel="noopener">Discord</a>
+   <a href="https://instagram.com/pick6pack" target="_blank" rel="noopener">Instagram</a>
+   <a href="https://www.tiktok.com/@pick6pack" target="_blank" rel="noopener">TikTok</a>
+   <a href="https://x.com/Pick6PackFB" target="_blank" rel="noopener">X</a>
+  </section>
+ </div>
+ <div class="copyright"><span>© {new Date().getFullYear()} Pick 6 Pack</span><span class="ticks"></span></div>
+</footer>
 </body>
 </html>
