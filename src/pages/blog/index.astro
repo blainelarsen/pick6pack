@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro';
+import {posts} from '../../lib/posts.js';
+import '../../styles/blog.css';
+const categories=[...new Set(posts.map(p=>p.category))].sort();
+---
+<Site title="The Blog | Pick 6 Pack" description="NFL opinions, game breakdowns, power rankings and roster notes from Pick 6 Pack." image={posts[0].cover}>
+<main class="journal">
+  <div class="journal-top">
+    <h1>The <span>Blog.</span></h1>
+    <label>Topic <select aria-label="Filter by topic"><option value="">All topics</option>{categories.map(c=><option>{c}</option>)}</select></label>
+  </div>
+  <section class="stories" aria-label="NFL posts">
+    {posts.map((post,i)=><a class="story" href={post.url} data-topic={post.category}>
+      <div class="art"><img src={post.cover} alt="" loading={i>3?'lazy':'eager'} /></div>
+      <div class="details">
+        <div class="tag">{post.category}{post.archive && <span>Archive</span>}</div>
+        <h2>{post.title}</h2>
+        <p>{post.summary}</p>
+        <div class="meta"><b>{post.author}</b><time datetime={post.date}>{post.published}</time><span>{post.minutes} min read</span></div>
+      </div>
+    </a>)}
+  </section>
+</main>
+<script>
+ const select=document.querySelector('select')!;
+ function filter(){document.querySelectorAll<HTMLAnchorElement>('.story').forEach(el=>el.hidden=!!select.value && el.dataset.topic!==select.value)}
+ select.addEventListener('change',filter); window.addEventListener('pageshow',filter);filter();
+</script>
+</Site>

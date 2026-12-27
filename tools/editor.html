@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick 6 Pack | Editor</title>
+<link rel="stylesheet" href="/blog.css">
+<style>
+@font-face{font-family:Anton;src:url(/anton.woff2)}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;src:url(/barlow-semi-condensed.woff2)}
+*{box-sizing:border-box}body{--violet:#aa89ff;font:16px Arial,sans-serif;background:#f7f6fa;margin:0;color:#191722}
+header,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#0a090e;color:white;padding:15px 4%}header img{width:112px;height:34px;object-fit:cover}
+header a{color:white;font-size:14px;margin-left:auto}header span,h2,label,.status{font:600 16px 'Barlow Semi Condensed',sans-serif;text-transform:uppercase;letter-spacing:.055em}
+header span{border-left:1px solid #555363;padding-left:18px;color:#c6b6fd}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d4d1dd;border-radius:6px;background:white;padding:11px 14px}
+button{cursor:pointer;font-size:14px;font-weight:bold}button:hover{border-color:#7950d2}button.primary{background:#652fd2;color:white;border-color:#652fd2}
+button:disabled{opacity:.5;cursor:wait}main{display:grid;grid-template-columns:290px minmax(0,880px);margin:auto;max-width:1300px;gap:4vw;padding:36px 3%}
+aside{border-right:1px solid #d6d2e1;padding-right:20px}aside button{display:block;width:100%;text-align:left;padding:12px;line-height:1.4;background:none;border-color:transparent;overflow-wrap:anywhere}
+aside button.selected{background:#eae3ff;color:#4d219f}aside small{display:block;font-weight:400;color:#666078;margin-top:4px}
+h2{font-size:15px;color:#6c667c;margin:30px 0 6px 10px}
+.row>*{flex:1;min-width:0}input,textarea,select{display:block;width:100%;font:16px/1.5 Arial,sans-serif;margin:7px 0 18px}
+textarea{resize:vertical}#title{font-size:24px;font-weight:bold}#body{font:19px/1.6 Georgia,serif;min-height:350px}
+.tools button{padding:7px 12px}.tools{gap:6px;margin-top:7px}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;position:sticky;top:0;z-index:2;padding:12px 0;margin-bottom:18px;background:#f7f6fa;border-bottom:1px solid #ddd9e8;flex-wrap:wrap}
+.status{margin-right:auto;color:#544077;max-width:45%}
+#result{line-height:1.6;color:#5521ac;overflow-wrap:anywhere}
+dialog{width:min(96%,1020px);border:none;padding:0;background:#09090c;color:#fff;border-radius:8px}dialog::backdrop{background:#000b}dialog button{color:#131218;position:sticky;top:10px;float:right;margin:10px;z-index:1}
+dialog .article-top{clear:both}#thumb{width:85px;height:56px;object-fit:cover;flex:none;border-radius:4px}
+:focus-visible{outline:3px solid #ac90ff}#file{font-size:13px}
+@media(max-width:800px){main{display:flex;flex-direction:column-reverse}aside{border:0}.row{display:block}.status{max-width:none;width:100%}}
+</style>
+<header><img src="/logo.png" alt="Pick 6 Pack"><span>Post editor</span><a href="https://www.picksixpack.com/blog/" target="_blank" rel="noopener">View blog</a></header>
+<main>
+<aside><button class="primary" id="new">+ New post</button><h2>Drafts on this PC</h2><div id="drafts"></div><h2>Published</h2><div id="posts"></div></aside>
+<form>
+<div class="actions"><span class="status" role="status">New post</span><button id="save" type="button">Save draft</button><button id="preview" type="button">Preview</button><button type="submit" class="primary">Publish</button></div>
+<div id="result" aria-live="polite"></div>
+<label for="title">Headline</label><input id="title" required maxlength="180" placeholder="Give your post a title">
+<div class="row"><div><label for="author">Byline</label><input required maxlength="70" id="author"></div><div><label for="category">Topic</label><input required id="category" maxlength="40" list="topics"><datalist id="topics"></datalist></div><div><label for="date">Publish date</label><input required type="date" id="date"></div></div>
+<label for="summary">Short description</label><textarea id="summary" required maxlength="320" rows="2" placeholder="What should readers know before they open this story?"></textarea>
+<div class="row"><img id="thumb" alt="Selected cover"><div><label for="cover">Cover photo</label><select id="cover"><option value="/nfl-29401905.jpg">MetLife Stadium</option><option value="/nfl-128457.jpg">San Francisco game</option><option value="/nfl-7154760.jpg">NFL football</option><option value="/nfl-38184658.jpg">Fans in the stands</option><option value="/houston.jpg">Houston Texans</option></select></div><div><label for="file">Or upload a photo you can use</label><input type="file" id="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<label for="body">Story</label>
+<div class="tools"><button type="button" data-tool="strong">Bold</button><button type="button" data-tool="em">Italic</button><button type="button" data-tool="heading">Heading</button><button type="button" data-tool="list">List</button><button type="button" data-tool="quote">Quote</button><button type="button" data-tool="link">Link</button></div>
+<textarea required id="body" maxlength="100000" placeholder="Start writing. Leave a blank line between paragraphs."></textarea>
+</form>
+</main>
+<dialog><button id="close">Close preview</button><div class="article-top"><div class="tag"></div><h1></h1><div class="meta"></div></div><div class="paper"><div class="art banner"><img alt=""></div><div class="prose"></div></div></dialog>
+<script type="module" src="/editor.js"></script></html>

@@ -1,0 +1,50 @@
+.journal,.related,.article-top{width:min(88%,1240px);margin:auto;padding:56px 0 88px}
+.journal-top,.end,.meta,.tag,.journal-top label{display:flex;align-items:center}
+.journal-top,.end{justify-content:space-between}
+.journal-top{margin:0 0 38px}
+.journal h1,.article-top h1,.related h2,.story h2{font:400 1em/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;overflow-wrap:anywhere}
+.journal h1{font-size:clamp(54px,6.3vw,98px);transform:skew(-6deg)}
+.journal h1 span,.tag,.related a:hover,.story:hover h2,.article-top a:hover{color:var(--violet)}
+.journal-top label,.tag,.end,.related a{font:600 16px/1.3 "Barlow Semi Condensed",sans-serif;letter-spacing:.075em;text-transform:uppercase;gap:14px}
+.journal-top label{color:#a3a1ac}
+select{color:white;background:#15151b;border:1px solid #43424e;border-radius:5px;padding:11px 14px;font:600 16px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 30px}
+.story{min-width:0}
+.story[hidden]{display:none}
+.story:nth-child(1 of :not([hidden])){grid-column:1/-1;display:grid;grid-template-columns:1.18fr 1fr;gap:4%;align-items:center;padding-bottom:44px;border-bottom:1px solid #34323a}
+.art{aspect-ratio:1.72;overflow:hidden;border-radius:8px;background:#292635;position:relative}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(15deg,#38157570,transparent 64%);pointer-events:none}
+.art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.7);transition:transform .35s ease}
+@media(prefers-reduced-motion:no-preference){.story:hover img{transform:scale(1.035)}}
+.story:nth-child(1 of :not([hidden])) .art{height:100%;width:100%;aspect-ratio:1.56}
+.story h2{font-size:clamp(24px,2vw,32px);line-height:1.18;letter-spacing:.002em;margin:14px 0}
+.story:nth-child(1 of :not([hidden])) h2{font-size:clamp(32px,3.15vw,48px)}
+.details{padding-top:21px}
+.story:nth-child(1 of :not([hidden])) .details{padding:8px 0}
+.story p{color:#c2c0cd;line-height:1.6;font-size:16px;margin:0 0 22px}
+.tag{gap:12px;font-size:15px}
+.tag span{border-left:1px solid #595564;padding-left:12px;color:#bdbac9}
+.tag a{color:#fff}
+.meta{font-size:14px;gap:11px;color:#bab7c5;flex-wrap:wrap}
+.meta b{color:white}
+.meta time:before,.meta span:before{content:"·";margin-right:11px}
+.article-top{max-width:990px;padding:60px 0 40px}
+.article-top h1{font-size:clamp(35px,4.8vw,72px);line-height:1.14;margin:22px 0 28px;text-wrap:balance}
+.paper{background:linear-gradient(#09090c min(14vw,185px),#faf9fc min(14vw,185px));color:#1d1c24;padding:0 6% 64px}
+.banner{max-width:990px;margin:auto;aspect-ratio:2.35}
+.prose,.end{max-width:715px;margin:auto}
+.prose{font:normal clamp(18px,1.55vw,21px)/1.77 Georgia,serif;overflow-wrap:anywhere}
+.paper .prose{padding:30px 0}
+.prose h2,.prose h3,.prose h4{font:600 1.55em/1.12 "Barlow Semi Condensed",sans-serif;margin:1.35em 0 .5em}
+.prose a,.end a{color:#5826b0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.prose li{margin:.45em 0}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose hr,.end{border:0;border-top:1px solid #d2cfdb}
+.prose blockquote{margin:1.4em 0;padding:.1em 1em;border-left:4px solid #7845ee}
+.prose pre{white-space:pre-wrap}
+.end{padding-top:22px}
+.related{max-width:990px}
+.related h2{font-size:32px;margin-bottom:22px}
+.related a{display:block;padding:20px 0;border-top:1px solid #34323a;font-size:20px;letter-spacing:.01em}
+@media(max-width:900px){.stories{grid-template-columns:repeat(2,1fr)}.story:nth-child(1 of :not([hidden])){grid-template-columns:1fr 1fr}.meta{font-size:13px;gap:7px}.meta time:before,.meta span:before{margin-right:7px}}
+@media(max-width:680px){.journal,.article-top,.related{padding:34px 0 42px}.journal-top{margin-bottom:26px}.journal h1{font-size:12vw}.journal-top label{font-size:0;gap:0}select{max-width:36vw;padding:8px}.stories{grid-template-columns:1fr;gap:30px}.story:nth-child(1 of :not([hidden])){display:block;padding-bottom:30px}.story:nth-child(1 of :not([hidden])) .art{height:auto}.story:nth-child(1 of :not([hidden])) .details{padding-top:18px}.story:nth-child(1 of :not([hidden])) h2{font-size:29px}.banner{aspect-ratio:1.7}.paper .prose{padding-top:10px}.article-top h1{margin:16px 0 20px}.end{font-size:14px}}
