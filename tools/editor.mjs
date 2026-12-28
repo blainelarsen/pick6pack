@@ -6,6 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {randomUUID,createHash} from 'node:crypto';
 import {render,minutes} from '../src/lib/format.mjs';
+import {checkCovers,library} from './covers.mjs';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const port=Number(process.env.PACK_PORT || 46167);
 const host='127.0.0.1:'+port, origin='http://'+host;
@@ -23,7 +24,7 @@ function list(){
    return {...read(file),slug:f.slice(0,-5),base:digest(file)}
  }).sort((a,b)=>b.date.localeCompare(a.date));
  const local=fs.readdirSync(drafts).filter(f=>f.endsWith('.json')).map(f=>read(path.join(drafts,f))).sort((a,b)=>b.saved-a.saved);
- return {published,local};
+ return {published,local,library};
 }
 function save(post){
  const file=draftPath(post.id);
@@ -68,6 +69,7 @@ async function publish(input){
    post.cover='/post-'+createHash('sha256').update(photo).digest('hex').slice(0,20)+'.jpg';
  }else if(coverPattern.test(input.cover)&&fs.existsSync('public'+input.cover))post.cover=input.cover;
  else throw Error('Choose a cover photo.');
+ await checkCovers({slug,cover:post.cover,title:post.title,photo});
  const files=[file], previous=fs.existsSync(file)?fs.readFileSync(file):null;
  let committed=false;
  try{

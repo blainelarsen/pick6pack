@@ -23,10 +23,14 @@ function sidebar(){
  }
 }
 function load(post={}){
- current={id:crypto.randomUUID(),author:'Pick 6 Pack',category:'Opinion',date:today(),cover:'/nfl-29401905.jpg',...post}
+ current={id:crypto.randomUUID(),author:'Pick 6 Pack',category:'Opinion',date:today(),cover:'',...post}
  for(const k of fields)$('#'+k).value=current[k]||''
- $('#file').value='';photo=current.cover;$('#thumb').src=photo
- $('#custom')?.remove()
+ $('#file').value='';photo=current.cover;showPhoto($('#thumb'),photo)
+ const used=new Set(state.published.filter(p=>p.slug!==current.slug).map(p=>p.cover))
+ $('#cover').replaceChildren(new Option('Choose an unused photo',''))
+ for(const [src,name] of Object.entries(state.library)){
+   if(!used.has(src))$('#cover').append(new Option(name,src))
+ }
  if(![...$('#cover').options].some(o=>o.value===photo))custom();else $('#cover').value=photo
  $('button[type=submit]').textContent=current.slug?'Publish changes':'Publish'
  info(post.id?'Draft on this PC':post.slug?'Editing published post':'New post');$('#result').replaceChildren()
@@ -36,6 +40,11 @@ async function switchTo(post){
  if(sending)return
  if(dirty&&!await save())return
  load(post)
+}
+function showPhoto(img,src){
+ img.hidden=!src
+ if(src)img.src=src
+ else img.removeAttribute('src')
 }
 function custom(){
  $('#custom')?.remove()
@@ -59,7 +68,7 @@ async function save(){
 form.oninput=e=>{if(fields.includes(e.target.id))changed()}
 $('#new').onclick=()=>switchTo({})
 $('#save').onclick=save
-$('#cover').onchange=e=>{if(e.target.value==='custom')return;photo=e.target.value;$('#custom')?.remove();$('#file').value='';$('#thumb').src=photo;changed()}
+$('#cover').onchange=e=>{if(e.target.value==='custom')return;photo=e.target.value;$('#custom')?.remove();$('#file').value='';showPhoto($('#thumb'),photo);changed()}
 $('#file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  const active=current.id
@@ -67,7 +76,7 @@ $('#file').onchange=async e=>{
   const img=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(img.width,img.height))
   if(active!==current.id)return
   canvas.width=img.width*scale;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close()
-  photo=canvas.toDataURL('image/jpeg',.88);$('#thumb').src=photo;custom();changed()
+  photo=canvas.toDataURL('image/jpeg',.88);showPhoto($('#thumb'),photo);custom();changed()
  }catch{info('Choose a JPG, PNG or WebP photo.')}
 }
 $('.tools').onclick=e=>{
@@ -83,12 +92,13 @@ $('#preview').onclick=async()=>{
  $('dialog .tag').textContent='NFL Blog / '+p.category
  $('dialog h1').textContent=p.title||'Untitled post'
  $('dialog .deck').textContent=p.summary; $('dialog .meta').textContent=['By '+p.author,p.date,v.minutes+' min read'].join('   ·   ')
- $('dialog img').src=p.cover;$('.prose').innerHTML=v.html;$('dialog').showModal();$('dialog').scrollTop=0
+ $('dialog .banner').hidden=!p.cover;showPhoto($('dialog img'),p.cover);$('.prose').innerHTML=v.html;$('dialog').showModal();$('dialog').scrollTop=0
  }catch(e){info(e.message)}
 }
 $('#close').onclick=()=>$('dialog').close()
 form.onsubmit=async e=>{
  e.preventDefault()
+ if(!photo){info('Select an unused cover or upload a new photo.');return}
  if(sending||!confirm('Publish “'+data().title+'” publicly on Pick 6 Pack now? The date is a label, not a schedule.'))return
  sending=true;clearTimeout(timer)
  const p=data()

@@ -1,1 +1,1 @@
-{"name":"picksixpack","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"5.18.2","marked":"^18.4.4","sanitize-html":"^2.19.0"}}
+{"name":"picksixpack","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview","prebuild":"node tools/check-covers.mjs"},"dependencies":{"astro":"5.18.2","marked":"^18.4.4","sanitize-html":"^2.19.0","sharp":"0.34.5"}}
